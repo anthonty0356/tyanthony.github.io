@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ty Anthony — Portfolio</title>
+<meta name="description" content="Ty Anthony — Sport Management, University of Michigan. Marketing, content strategy, and fan engagement work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#132038;
+    --navy-deep:#0b1526;
+    --cream:#f8f5ee;
+    --cream-2:#f0ebe0;
+    --ink:#1b2130;
+    --ink-dim:#5b6072;
+    --gold:#c8963e;
+    --gold-soft:#e7d2a4;
+    --line:#dfd9c9;
+    --white:#ffffff;
+    --radius:14px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',Georgia,serif;
+    color:var(--navy);
+    margin:0 0 .4em;
+    line-height:1.15;
+    letter-spacing:-.01em;
+  }
+  p{margin:0 0 1em}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{padding:88px 0}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  .section-head{max-width:640px;margin-bottom:48px}
+  .section-head p{color:var(--ink-dim)}
+
+  /* ---------- Header / Nav ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(248,245,238,.98);
+    border-bottom:1px solid var(--line);
+  }
+  /* Note: intentionally no backdrop-filter here — it would make this sticky header
+     a containing block for the fixed mobile nav panel below, trapping it inside
+     the header's own height instead of letting it cover the viewport. */
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .brand{font-family:'Fraunces',serif; font-weight:600; font-size:20px; color:var(--navy); text-decoration:none; white-space:nowrap}
+  nav.links{display:flex; gap:28px; flex-wrap:wrap}
+  nav.links a{
+    text-decoration:none; font-size:14.5px; font-weight:600; color:var(--ink);
+    padding:6px 2px; border-bottom:2px solid transparent;
+  }
+  nav.links a:hover{border-color:var(--gold)}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--navy); color:var(--cream); text-decoration:none;
+    padding:10px 18px; border-radius:999px; font-size:13.5px; font-weight:700;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--navy-deep)}
+  .nav-toggle{display:none}
+
+  /* ---------- Banner ---------- */
+  .banner{
+    position:relative; height:min(58vh, 460px); min-height:300px;
+    background:#05070d; overflow:hidden; display:flex; align-items:flex-end;
+  }
+  .banner img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%;
+    filter:brightness(.85);
+  }
+  .banner::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(5,7,13,.88) 0%, rgba(5,7,13,.35) 45%, rgba(5,7,13,.15) 100%);
+  }
+  .banner-copy{position:relative; z-index:1; padding:0 24px 40px; max-width:var(--maxw); margin:0 auto; width:100%}
+  .banner-copy .eyebrow{color:var(--gold-soft)}
+  .banner-copy h1{color:var(--white); font-size:clamp(40px,7vw,76px); margin:0}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 64px}
+  .hero-grid{
+    display:grid; grid-template-columns:300px 1fr; gap:56px; align-items:start;
+  }
+  .hero-photo{
+    border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);
+    box-shadow:0 18px 40px -22px rgba(19,32,56,.35);
+  }
+  .hero-copy h1{font-size:clamp(34px,5vw,52px)}
+  .hero-role{font-size:18px; color:var(--ink-dim); font-weight:500; margin-bottom:22px}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:24px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px; border-radius:999px; font-weight:700; font-size:14.5px;
+    text-decoration:none; border:1.5px solid transparent; cursor:pointer;
+    font-family:inherit;
+  }
+  .btn.primary{background:var(--navy); color:var(--cream)}
+  .btn.primary:hover{background:var(--navy-deep)}
+  .btn.ghost{background:transparent; border-color:var(--navy); color:var(--navy)}
+  .btn.ghost:hover{background:var(--navy); color:var(--cream)}
+
+  /* ---------- Timeline (Experience) ---------- */
+  .timeline-group{margin-bottom:40px}
+  .timeline-group > h3{
+    font-size:13px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--gold); font-family:'Inter',sans-serif; font-weight:700; margin-bottom:22px;
+  }
+  .tl-item{
+    display:grid; grid-template-columns:150px 1fr; gap:24px;
+    padding:20px 0; border-top:1px solid var(--line);
+  }
+  .tl-item:first-of-type{border-top:1px solid var(--line)}
+  .tl-date{color:var(--ink-dim); font-size:13.5px; font-weight:600; padding-top:3px}
+  .tl-role{font-weight:700; font-size:16.5px; color:var(--navy); margin-bottom:2px}
+  .tl-org{color:var(--ink-dim); font-size:14px; margin-bottom:10px; font-style:italic}
+  .tl-item ul{margin:0; padding-left:18px}
+  .tl-item li{margin-bottom:4px; font-size:14.5px}
+
+  .skills-wrap{margin-top:8px}
+  .skills-wrap h3{font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); font-weight:700; margin-bottom:16px}
+  .chips{display:flex; flex-wrap:wrap; gap:10px}
+  .chip{
+    background:var(--white); border:1px solid var(--line); color:var(--navy);
+    padding:8px 16px; border-radius:999px; font-size:13.5px; font-weight:600;
+  }
+
+  .resume-embed-wrap{
+    margin-top:40px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    background:var(--white);
+  }
+  .resume-embed-head{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:14px 20px; border-bottom:1px solid var(--line); flex-wrap:wrap;
+  }
+  .resume-embed-head strong{font-family:'Fraunces',serif; font-size:17px; color:var(--navy)}
+  .resume-embed{background:var(--cream-2); display:flex; justify-content:center; padding:24px}
+  .resume-embed img{width:100%; max-width:640px; height:auto; display:block; border:1px solid var(--line); box-shadow:0 6px 20px rgba(13,20,38,.08)}
+  .resume-fallback{padding:40px; text-align:center; color:var(--ink-dim)}
+
+  /* ---------- Portfolio cards ---------- */
+  .cards{display:flex; flex-direction:column; gap:28px}
+  .card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:grid; grid-template-columns:1fr;
+  }
+  .card.media-right{grid-template-columns:1.05fr 1fr}
+  .card-media{background:var(--cream-2); display:flex; align-items:center; justify-content:center; min-height:220px; overflow:hidden}
+  .card-media img{width:100%; height:100%; object-fit:cover}
+  .card-body{padding:32px; display:flex; flex-direction:column}
+  .card-tag{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:10px}
+  .card h3{font-size:22px; margin-bottom:10px}
+  .card p.desc{color:var(--ink-dim); font-size:14.5px; flex:1}
+  .card-links{display:flex; gap:16px; flex-wrap:wrap; margin-top:16px}
+  .card-links a.link{font-weight:700; font-size:14px; text-decoration:underline; text-underline-offset:3px; color:var(--navy)}
+  .pending{
+    border:1.5px dashed var(--gold-soft); background:repeating-linear-gradient(135deg, var(--white), var(--white) 10px, var(--cream-2) 10px, var(--cream-2) 20px);
+  }
+  .pending-note{font-size:13px; color:var(--gold); font-weight:700; margin-top:14px}
+
+  /* ---------- Slide viewer ---------- */
+  .deck{background:var(--navy-deep); border-radius:var(--radius); overflow:hidden; border:1px solid var(--line)}
+  .deck-stage{position:relative; aspect-ratio:16/9; background:#05070d; user-select:none}
+  .deck-stage img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+    opacity:0; transition:opacity .25s ease;
+  }
+  .deck-stage img.active{opacity:1}
+  .deck-arrow{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:44px; height:44px; border-radius:50%; border:none;
+    background:rgba(255,255,255,.12); color:#fff; font-size:20px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s;
+  }
+  .deck-arrow:hover{background:rgba(255,255,255,.26)}
+  .deck-arrow.prev{left:14px} .deck-arrow.next{right:14px}
+  .deck-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:12px 18px; background:var(--navy); color:var(--cream); flex-wrap:wrap;
+  }
+  .deck-count{font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--gold-soft)}
+  .deck-dots{display:flex; gap:6px; flex-wrap:wrap; max-width:60%}
+  .deck-dot{
+    width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.3); border:none; cursor:pointer; padding:0;
+  }
+  .deck-dot.active{background:var(--gold)}
+  .deck-actions{display:flex; gap:10px}
+  .deck-btn{
+    background:transparent; border:1px solid rgba(255,255,255,.35); color:var(--cream);
+    border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit;
+  }
+  .deck-btn:hover{background:rgba(255,255,255,.12)}
+  .deck-stage:fullscreen img{object-fit:contain}
+  .deck-stage:fullscreen{aspect-ratio:auto}
+
+  /* ---------- Interests carousel ---------- */
+  /* large "lazy susan" style viewer: one big photo + caption, click/swipe/arrows to rotate through them */
+  .int-carousel{max-width:720px; margin:0 auto}
+  .int-stage{
+    position:relative; aspect-ratio:4/3; background:var(--navy-deep); border-radius:var(--radius);
+    overflow:hidden; border:1px solid var(--line); cursor:pointer; user-select:none;
+  }
+  .int-stage img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transition:opacity .35s ease;
+  }
+  .int-stage img.active{opacity:1}
+  .int-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+    width:48px; height:48px; border-radius:50%; border:none;
+    background:rgba(255,255,255,.18); color:#fff; font-size:22px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:background .15s;
+  }
+  .int-arrow:hover{background:rgba(255,255,255,.32)}
+  .int-arrow.prev{left:16px} .int-arrow.next{right:16px}
+  .int-caption{text-align:center; padding:18px 12px 0; font-size:15.5px; color:var(--ink-dim); min-height:26px}
+  .int-dots{display:flex; justify-content:center; gap:7px; margin-top:14px}
+  .int-dot{width:9px; height:9px; border-radius:50%; background:var(--line); border:none; cursor:pointer; padding:0}
+  .int-dot.active{background:var(--gold)}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .contact-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; text-align:center;
+  }
+  .contact-card .ico{
+    width:46px; height:46px; border-radius:50%; background:var(--navy); color:var(--cream);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:18px;
+  }
+  .contact-card .label{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); font-weight:700; margin-bottom:8px}
+  .contact-card a{font-weight:700; color:var(--navy); text-decoration:none; word-break:break-word}
+  .contact-card a:hover{text-decoration:underline}
+  .copy-btn{
+    margin-top:10px; background:none; border:1px solid var(--line); border-radius:999px;
+    padding:5px 12px; font-size:11.5px; font-weight:700; color:var(--ink-dim); cursor:pointer; font-family:inherit;
+  }
+  .copy-btn:hover{border-color:var(--gold); color:var(--navy)}
+
+  footer.site{padding:40px 0; text-align:center; color:var(--ink-dim); font-size:13px; border-top:1px solid var(--line)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    nav.links{
+      position:fixed; inset:64px 0 0 0; background:var(--cream); flex-direction:column;
+      padding:32px 24px; gap:4px; transform:translateX(100%); transition:transform .25s ease;
+      overflow-y:auto;
+    }
+    nav.links.open{transform:translateX(0)}
+    nav.links a{font-size:18px; padding:14px 0; border-bottom:1px solid var(--line)}
+    .nav-toggle{
+      display:flex; align-items:center; justify-content:center;
+      width:40px; height:40px; border-radius:10px; border:1px solid var(--line);
+      background:var(--white); cursor:pointer; font-size:18px;
+    }
+    .nav-cta{order:3}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-photo{max-width:220px}
+    .tl-item{grid-template-columns:1fr; gap:6px}
+    .card.media-right{grid-template-columns:1fr}
+    .int-stage{aspect-ratio:1/1}
+    .contact-grid{grid-template-columns:1fr}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Ty Anthony</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#writing">Writing</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="assets/docs/Ty_Anthony_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- BANNER -->
+  <div class="banner">
+    <img src="assets/images/stadium-banner.jpg" alt="Concert crowd filling Michigan Stadium at night">
+    <div class="banner-copy">
+      <div class="eyebrow">About Me</div>
+      <h1>Ty Anthony</h1>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-photo">
+        <img src="assets/images/headshot.jpg" alt="Portrait of Ty Anthony outdoors in a dark suit jacket">
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow">Sport Management · University of Michigan</div>
+        <h1>Ty Anthony</h1>
+        <div class="hero-role">Sport Management student building a career at the intersection of marketing, content, and sports business.</div>
+
+        <p>I'm a Sport Management major at the University of Michigan (School of Kinesiology, Business minor), graduating in December 2027.</p>
+
+        <p>I plan on attending law school following undergrad, with hopes of starting in Fall 2028. I'm excited to pair my background in athletics, sport management, and eventually law into a platform for making an impact in the legal field — specifically within sports and entertainment law.</p>
+
+        <p>I entered college passionate about strength and conditioning and sport performance. During my first couple of years, I was fortunate enough to learn from and work alongside Michigan Athletics, Valor Strength and Performance, and Saline High School. I loved my time as a strength and performance coach, and it taught me a lot about the sport industry as a whole.</p>
+
+        <p>After transitioning toward the business side of athletics, I was fortunate enough to begin a role with Teamfi, a company based in my hometown, where I'm still employed today. There, I've learned skills across SEO, marketing, operations, and AI tools — using all of it to help grow Teamfi's digital fundraising platform and expand its reach.</p>
+
+        <p>I'm passionate about finding a role within the sports industry, and I'm excited to combine that passion with law as I head into my next chapter after undergrad. I pride myself on being flexible and willing to take on any task, and I welcome all kinds of roles within the sports industry.</p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="assets/docs/Ty_Anthony_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / RESUME -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">My Experience</div>
+        <h2>Education, work, and the skills tying it together</h2>
+        <p>A timeline of where I've learned, worked, and led — formatted for the page, with the full PDF resume linked and viewable below.</p>
+      </div>
+
+      <div class="timeline-group">
+        <h3>Education</h3>
+        <div class="tl-item">
+          <div class="tl-date">Expected Dec 2027</div>
+          <div>
+            <div class="tl-role">University of Michigan</div>
+            <div class="tl-org">Ann Arbor, MI — Bachelor of Arts, Sport Management (School of Kinesiology) · Minor in Business · GPA 3.91</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Oct 2025 – Present</div>
+          <div>
+            <div class="tl-role">Michigan Sports Law Group — Member</div>
+            <ul>
+              <li>Research emerging market and regulatory trends (NIL, athlete marketing rights) and brief members on the business implications</li>
+              <li>Draft and analyze mock contracts, building working knowledge of deal structuring and negotiation strategy</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-group">
+        <h3>Experience</h3>
+        <div class="tl-item">
+          <div class="tl-date">Jun 2026 – Present</div>
+          <div>
+            <div class="tl-role">Teamfi — Marketing Intern</div>
+            <div class="tl-org">Digital fundraising platform for teams, schools, and nonprofit organizations</div>
+            <ul>
+              <li>Conduct keyword and competitive/market research to inform content strategy, contributing to a 33% increase in organic traffic (4.8k → 6.4k monthly visits, tracked via Ahrefs)</li>
+              <li>Design and produce campaign creative — short-form video ads and branded web assets — deployed across paid and organic channels</li>
+              <li>Partner directly with company leadership to align content and campaign priorities across concurrent marketing initiatives</li>
+              <li>Support new business efforts by sitting in on 100+ customer demo/sales calls</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Jun 2026 – Present</div>
+          <div>
+            <div class="tl-role">Goosepoop — Media/Marketing Intern</div>
+            <div class="tl-org">High school football media company</div>
+            <ul>
+              <li>Create real-time social media content and campaign coverage during live events</li>
+              <li>Collaborate with the Content Director to execute marketing and media operations in a fast-paced, deadline-driven environment</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Nov 2024 – Present</div>
+          <div>
+            <div class="tl-role">Saline Area Schools — Head Varsity Throws Coach</div>
+            <ul>
+              <li>Lead individualized development plans for 18 athletes and direct logistics for meets hosting 500+ participants</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-group">
+        <h3>Additional Experience</h3>
+        <div class="tl-item">
+          <div class="tl-date">Jul 2025 – Present</div>
+          <div>
+            <div class="tl-role">Applebee's Grill + Bar — Bartender</div>
+            <ul><li>Build rapport and repeat business with a high-volume, diverse clientele through direct, in-person relationship building</li></ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Mar – Aug 2025</div>
+          <div>
+            <div class="tl-role">Valor Strength and Performance — Training Intern</div>
+            <ul><li>Trained clients ages 7 to 60+, building individualized strength and conditioning programs</li></ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Jun 2023 – Mar 2025</div>
+          <div>
+            <div class="tl-role">Insulation Services Incorporated — Insulator</div>
+            <ul><li>Coordinated logistics and scheduling across 15 job sites in partnership with multiple subcontracted companies</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-wrap">
+        <h3>Skills</h3>
+        <div class="chips">
+          <span class="chip">Hypothesis-Driven Research</span>
+          <span class="chip">Competitive Analysis</span>
+          <span class="chip">Ahrefs</span>
+          <span class="chip">Content Strategy</span>
+          <span class="chip">Final Cut Pro</span>
+          <span class="chip">Figma</span>
+          <span class="chip">Webflow</span>
+          <span class="chip">Spanish — Certificate of Biliteracy</span>
+        </div>
+      </div>
+
+      <div class="resume-embed-wrap">
+        <div class="resume-embed-head">
+          <strong>Full Resume (PDF)</strong>
+          <a class="btn ghost" style="padding:8px 16px;" href="assets/docs/Ty_Anthony_Resume.pdf" target="_blank" rel="noopener">Open in new tab ↗</a>
+        </div>
+        <div class="resume-embed">
+          <img src="assets/images/resume-page.jpg" alt="Ty Anthony's full one-page resume — education, experience, skills, and contact details">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" style="background:var(--cream-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Portfolio</div>
+        <h2>Design &amp; project work</h2>
+        <p>A mix of fan engagement strategy, interactive fundraising design, and short-form video — from research through final creative.</p>
+      </div>
+
+      <div class="cards">
+
+        <!-- Arcy Drive single release rollout -->
+        <div class="card">
+          <div class="card-body">
+            <div class="card-tag">Artist Rollout Plan · Music Business</div>
+            <h3>"Great Big Dam" — A Single Release Rollout for Arcy Drive</h3>
+            <p class="desc">For a music business class, our team was tasked with building a full artist rollout plan for a single release. We chose the band Arcy Drive and built a four-phase campaign — Go Quiet, The Crack, Flood, and Downstream — spanning a pre-tease blackout, a pre-save push with a campus pre-save race, release day (surprise rooftop show, music video premiere), and a 12-week post-release push including a five-school campus tour and a Tiny Desk pitch. I worked on the plan alongside Zachary Feig, Rachel Koopersmith, Emma Leifer, and Mikaila Leonard.</p>
+          </div>
+          <div class="deck" id="deckArcy" style="margin:0 32px 32px;">
+            <div class="deck-stage" id="deckArcyStage">
+              <!-- slide images injected by JS -->
+              <button class="deck-arrow prev" id="deckArcyPrev" aria-label="Previous slide">&#8249;</button>
+              <button class="deck-arrow next" id="deckArcyNext" aria-label="Next slide">&#8250;</button>
+            </div>
+            <div class="deck-bar">
+              <span class="deck-count" id="deckArcyCount">1 / 10</span>
+              <div class="deck-dots" id="deckArcyDots"></div>
+              <div class="deck-actions">
+                <button class="deck-btn" id="deckArcyFullscreen">Fullscreen</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="card-links">
+              <a class="link" href="assets/docs/Arcy_Drive_Comms_Checklist_Release_Plan.pdf" target="_blank" rel="noopener">Read the full comms checklist &amp; release plan (PDF) →</a>
+              <a class="link" href="https://docs.google.com/spreadsheets/d/1TB965NjYQJyMeG2HV2nZo88Qi9TosNFnGFqaJF1TKMs/edit?usp=sharing" target="_blank" rel="noopener">View our group's social content calendar →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detroit Clutch slide deck -->
+        <div class="card">
+          <div class="card-body">
+            <div class="card-tag">Slide Deck · Research &amp; Design Lead</div>
+            <h3>Hockeytown's Newest Home Crowd — A Fan Engagement Proposal for the Detroit Clutch</h3>
+            <p class="desc">Served as lead slide designer and research lead on a consulting-style proposal pitching fan engagement initiatives to a professional hockey franchise. Drove the discovery phase by researching the Metro Detroit market to surface untapped engagement opportunities, then translated the findings into a clean, branded visual narrative for the final deck. Collaborated with three teammates to turn data-driven research into a polished, presentation-ready pitch.</p>
+          </div>
+          <div class="deck" id="deck" style="margin:0 32px 32px;">
+            <div class="deck-stage" id="deckStage">
+              <!-- slide images injected by JS -->
+              <button class="deck-arrow prev" id="deckPrev" aria-label="Previous slide">&#8249;</button>
+              <button class="deck-arrow next" id="deckNext" aria-label="Next slide">&#8250;</button>
+            </div>
+            <div class="deck-bar">
+              <span class="deck-count" id="deckCount">1 / 16</span>
+              <div class="deck-dots" id="deckDots"></div>
+              <div class="deck-actions">
+                <button class="deck-btn" id="deckFullscreen">Fullscreen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turkey fundraiser -->
+        <div class="card media-right">
+          <div class="card-media">
+            <img src="assets/images/turkey-fundraiser.png" alt="Interactive donation page shaped like a turkey, with fillable spaces at different donation amounts, for Southside High School PTO">
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Interactive Web Design</div>
+            <h3>Interactive Fundraising Experience</h3>
+            <p class="desc">Designed an interactive donation page example for Teamfi's platform — a "Fill My Turkey" concept showing what a school fundraising campaign looks like for a typical customer.</p>
+          </div>
+        </div>
+
+        <!-- Sound Body & Mind venture poster -->
+        <div class="card media-right">
+          <div class="card-media">
+            <img src="assets/images/poster-presentation.jpg" alt="Ty Anthony standing beside the Sound Body & Mind research poster at a poster board presentation session">
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Venture Poster · Entrepreneurship in Sport</div>
+            <h3>Sound Body &amp; Mind — A Mental Performance Coaching Venture</h3>
+            <p class="desc">For my entrepreneurship in sport class, my team and I designed and validated a venture — Sound Body &amp; Mind — helping Division III athletes train the mental side of their sport without their school needing a sport psychologist on staff. The work spanned 8 customer interviews, a strategy canvas, a lean canvas, and a full business model and unit economics breakdown, and was presented as a poster to students and faculty. Built and presented with Zane Ghandhi and Jaxon Taylor.</p>
+            <div class="card-links">
+              <a class="link" href="assets/docs/Sound_Body_and_Mind_Poster_SM425.pdf" target="_blank" rel="noopener">View the full poster (PDF) →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teamfi short-form video -->
+        <div class="card media-right">
+          <div class="card-media">
+            <img src="assets/images/teamfi-video-thumb.png" alt="Teamfi logo on a dark gradient background, title card for a short-form video advertisement">
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Short-Form Video</div>
+            <h3>Short-Form Video Advertising</h3>
+            <p class="desc">Produced and edited short-form video advertisements for a digital fundraising platform, scripting concise hooks and on-screen captions built to perform across paid and organic social placements. One of several video campaigns created end to end to support company social media.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING SAMPLES -->
+  <section id="writing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Writing Samples</div>
+        <h2>Research &amp; content writing</h2>
+        <p>Content built on keyword research and audience data, written to convert — alongside analytical business writing grounded in research and data.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-body">
+            <div class="card-tag">Business Memo · SM 217</div>
+            <h3>Informative Report on the PWHL's Development &amp; Expansion</h3>
+            <p class="desc">A professional memo analyzing how the Professional Women's Hockey League was built and has expanded from 6 to 12 teams in under three seasons. Covers the league's ownership structure, attendance and growth data, SWOT analyses of the league and its Detroit expansion team, and a comparison to other women's sports leagues' growth strategies — sourced from league releases, sports business publications, and news coverage.</p>
+            <div class="card-links">
+              <a class="link" href="assets/docs/PWHL_Memo_SM217.pdf" target="_blank" rel="noopener">Read the full memo (PDF) →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="card-tag">Comparative Content</div>
+            <h3>Comparison Articles for Teamfi</h3>
+            <p class="desc">A hub page linking to a series of comparison articles written to help readers evaluate and choose between similar products or services. The work covers researching each option, structuring a clear side-by-side comparison, and writing in a clear, persuasive style for an online audience.</p>
+            <div class="card-links">
+              <a class="link" href="https://www.teamfi.works/comparisons" target="_blank" rel="noopener">Read the comparison articles →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="card-tag">SEO Blog</div>
+            <h3>SEO Blog Sample</h3>
+            <p class="desc">A blog post for Teamfi sharing ten practical fundraising ideas for pageant competitors, written using Ahrefs keyword data to target terms our customer base is actively searching for.</p>
+            <div class="card-links">
+              <a class="link" href="https://www.teamfi.works/blog/fundraising-for-pageants-10-proven-ideas-for-pageant-competitors" target="_blank" rel="noopener">Read the blog post →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests" style="background:var(--cream-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Outside of Work</div>
+        <h2>Interests</h2>
+        <p>You can find me competing in track and field, training at the gym, playing intramural basketball, and showing up for the bodybuilding club — chasing waterfalls around Michigan's Upper Peninsula, and chasing down live music any chance I get.</p>
+      </div>
+      <div class="int-carousel" id="intCarousel">
+        <div class="int-stage" id="intStage">
+          <!-- photos injected by JS -->
+          <button class="int-arrow prev" id="intPrev" aria-label="Previous photo">&#8249;</button>
+          <button class="int-arrow next" id="intNext" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="int-caption" id="intCaption"></div>
+        <div class="int-dots" id="intDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Get In Touch</div>
+        <h2>Let's connect</h2>
+        <p>Open to marketing, content, and sports business opportunities — reach out any time.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="ico">@</div>
+          <div class="label">Email</div>
+          <a href="mailto:anthonty@umich.edu">anthonty@umich.edu</a><br>
+          <button class="copy-btn" data-copy="anthonty@umich.edu">Copy</button>
+        </div>
+        <div class="contact-card">
+          <div class="ico">☎</div>
+          <div class="label">Phone</div>
+          <a href="tel:+16162161524">616-216-1524</a><br>
+          <button class="copy-btn" data-copy="616-216-1524">Copy</button>
+        </div>
+        <div class="contact-card">
+          <div class="ico">in</div>
+          <div class="label">LinkedIn</div>
+          <a href="https://linkedin.com/in/ty-anthony" target="_blank" rel="noopener">linkedin.com/in/ty-anthony</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">Ty Anthony — Sport Management, University of Michigan</div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const val = btn.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(val);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1500);
+      } catch (e) { /* ignore */ }
+    });
+  });
+
+  // ---- Slide deck viewer (reusable for any number of decks) ----
+  function initSlideDeck({ idPrefix, total, slidePath, altText }){
+    const stage = document.getElementById(`${idPrefix}Stage`);
+    if (!stage) return;
+    const dotsWrap = document.getElementById(`${idPrefix}Dots`);
+    const countEl = document.getElementById(`${idPrefix}Count`);
+    const prevBtn = document.getElementById(`${idPrefix}Prev`);
+    const nextBtn = document.getElementById(`${idPrefix}Next`);
+    const fsBtn = document.getElementById(`${idPrefix}Fullscreen`);
+    let current = 0;
+    const imgs = [];
+
+    for (let i = 1; i <= total; i++) {
+      const img = document.createElement('img');
+      const num = String(i).padStart(2, '0');
+      img.src = `${slidePath}/slide-${num}.jpg`;
+      img.alt = `Slide ${i} of ${total}: ${altText}`;
+      img.loading = i <= 2 ? 'eager' : 'lazy';
+      if (i === 1) img.classList.add('active');
+      stage.insertBefore(img, prevBtn);
+      imgs.push(img);
+
+      const dot = document.createElement('button');
+      dot.className = 'deck-dot' + (i === 1 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to slide ${i}`);
+      dot.addEventListener('click', () => goTo(i - 1));
+      dotsWrap.appendChild(dot);
+    }
+    const dots = Array.from(dotsWrap.children);
+
+    function goTo(idx){
+      idx = (idx + total) % total;
+      imgs[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = idx;
+      imgs[current].classList.add('active');
+      dots[current].classList.add('active');
+      countEl.textContent = `${current + 1} / ${total}`;
+    }
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    stage.tabIndex = 0;
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+      if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+
+    // touch swipe
+    let touchX = null;
+    stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, {passive:true});
+    stage.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+      touchX = null;
+    }, {passive:true});
+
+    fsBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        stage.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+  }
+
+  initSlideDeck({
+    idPrefix: 'deckArcy',
+    total: 10,
+    slidePath: 'assets/slides-arcy',
+    altText: 'Great Big Dam single release rollout plan for Arcy Drive'
+  });
+  initSlideDeck({
+    idPrefix: 'deck',
+    total: 16,
+    slidePath: 'assets/slides',
+    altText: 'Fan Engagement Proposal for the Detroit Clutch'
+  });
+
+  // ---- Interests carousel ----
+  (function(){
+    const photos = [
+      {src:'assets/images/hiking-cove.jpg', alt:'Ty standing on a rocky outcrop overlooking a turquoise cove on Lake Superior', caption:'Exploring the Lake Superior shoreline, Upper Peninsula, MI'},
+      {src:'assets/images/travel-kauai.jpg', alt:'Ty and his dad in front of Waimea Canyon, Kauai, Hawaii', caption:'Waimea Canyon, Kauai, with my dad'},
+      {src:'assets/images/coaching-saline.jpg', alt:'Ty coaching a team workout at Saline High School', caption:'Coaching at Saline High School'},
+      {src:'assets/images/coaching-bighouse.jpg', alt:'Ty walking through the tunnel into Michigan Stadium, the Big House', caption:'Helping out at the Big House'},
+      {src:'assets/images/bodybuilding-club.jpg', alt:'Ty with two bodybuilding club teammates, one holding a first-place medal and two holding trophies', caption:'Celebrating with the bodybuilding club after a teammate’s show'},
+      {src:'assets/images/concert-crowd.jpg', alt:'A packed Michigan Stadium at night during a concert, phone lights filling the crowd', caption:'I love live music — a concert at Michigan Stadium'},
+      {src:'assets/images/track-field-dii.jpg', alt:'Ty mid-throw in the discus ring at a track and field meet', caption:'Competing in Division II track and field, freshman year'},
+      {src:'assets/images/intramural-champs.jpg', alt:'Ty and his intramural basketball team posing on the court at Crisler Center after winning the men’s competitive championship', caption:'Champions of the men’s competitive intramural tournament'}
+    ];
+    const stage = document.getElementById('intStage');
+    const dotsWrap = document.getElementById('intDots');
+    const captionEl = document.getElementById('intCaption');
+    const prevBtn = document.getElementById('intPrev');
+    const nextBtn = document.getElementById('intNext');
+    let current = 0;
+    const imgs = [];
+
+    photos.forEach((p, i) => {
+      const img = document.createElement('img');
+      img.src = p.src;
+      img.alt = p.alt;
+      img.loading = i === 0 ? 'eager' : 'lazy';
+      if (i === 0) img.classList.add('active');
+      stage.insertBefore(img, prevBtn);
+      imgs.push(img);
+
+      const dot = document.createElement('button');
+      dot.className = 'int-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to photo ${i + 1}`);
+      dot.addEventListener('click', (e) => { e.stopPropagation(); goTo(i); });
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+    captionEl.textContent = photos[0].caption;
+
+    function goTo(idx){
+      idx = (idx + photos.length) % photos.length;
+      imgs[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = idx;
+      imgs[current].classList.add('active');
+      dots[current].classList.add('active');
+      captionEl.textContent = photos[current].caption;
+    }
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
+    // clicking anywhere on the photo itself (not the arrows) advances to the next one
+    stage.addEventListener('click', () => goTo(current + 1));
+
+    stage.tabIndex = 0;
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+      if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+
+    // touch swipe
+    let touchX = null;
+    stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, {passive:true});
+    stage.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+      touchX = null;
+    }, {passive:true});
+  })();
+</script>
+
+</body>
+</html>
